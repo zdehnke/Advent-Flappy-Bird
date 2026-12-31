@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://d02gylmp40ykf"]
+
+[ext_resource type="Script" uid="uid://j78820ld3usv" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://djpaylf5c0uot" path="res://pixil-frame-0.png" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://b8cajy5w7abvw" path="res://chimney.tscn" id="2_lquwl"]
+[ext_resource type="PackedScene" uid="uid://cqm4jyq7qc4kt" path="res://santa.tscn" id="3_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://0p0f01v0fmj0" path="res://ground.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://bneip7mj4vhhp" path="res://game_over.tscn" id="6_7mycd"]
+
+[node name="Main" type="Node" unique_id=592935946]
+script = ExtResource("1_h2yge")
+chimney_scene = ExtResource("2_lquwl")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=860239134]
+texture_filter = 1
+position = Vector2(470, 466)
+scale = Vector2(9.48, 9.48)
+texture = ExtResource("1_ig7tw")
+
+[node name="Santa" parent="." unique_id=2083306749 instance=ExtResource("3_1bvp3")]
+
+[node name="Ground" parent="." unique_id=1302221887 instance=ExtResource("4_1bvp3")]
+z_index = 1
+
+[node name="ChimneyTimer" type="Timer" parent="." unique_id=1844729012]
+wait_time = 1.5
+
+[node name="Score" type="Label" parent="." unique_id=230868400]
+z_index = 1
+offset_right = 40.0
+offset_bottom = 23.0
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 40
+text = "SCORE: 0"
+
+[node name="GameOver" parent="." unique_id=387538839 instance=ExtResource("6_7mycd")]
+
+[connection signal="hit" from="Ground" to="." method="_on_ground_hit"]
+[connection signal="timeout" from="ChimneyTimer" to="." method="_on_chimney_timer_timeout"]
+[connection signal="restart" from="GameOver" to="." method="_on_game_over_restart"]
