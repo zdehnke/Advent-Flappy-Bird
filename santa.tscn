@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cqm4jyq7qc4kt"]
+
+[ext_resource type="Script" uid="uid://bxwi86vvqxfl" path="res://santa.gd" id="1_3hfj6"]
+[ext_resource type="Texture2D" uid="uid://b80xrea2lq5xa" path="res://pixil-frame-0-2.png" id="2_gsaca"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4cssm"]
+radius = 36.0
+height = 78.0
+
+[node name="Santa" type="CharacterBody2D" unique_id=2083306749]
+texture_filter = 1
+scale = Vector2(0.75, 0.75)
+script = ExtResource("1_3hfj6")
+
+[node name="AnimatedSprite2D" type="Sprite2D" parent="." unique_id=1957920804]
+texture = ExtResource("2_gsaca")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1762292517]
+position = Vector2(-2, 10)
+shape = SubResource("CapsuleShape2D_4cssm")
